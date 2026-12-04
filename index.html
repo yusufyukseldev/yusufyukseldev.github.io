@@ -19,9 +19,9 @@
   <meta property="og:site_name" content="Yusuf Yüksel" />
   <meta property="og:title" content="Yusuf Yüksel — Software Engineer" />
   <meta property="og:description" content="Backend architecture, applied cryptography, and AI systems. C#/.NET, Python, FastAPI, RAG." />
-  <meta property="og:image" content="https://yusufyukseldev.github.io/assets/review-analyzer-overview.jpg" />
+  <meta property="og:image" content="https://yusufyukseldev.github.io/assets/reviewmove-dashboard.jpg" />
   <meta property="og:image:width" content="1600" />
-  <meta property="og:image:height" content="765" />
+  <meta property="og:image:height" content="1000" />
   <meta property="og:locale" content="en_US" />
   <meta property="profile:first_name" content="Yusuf" />
   <meta property="profile:last_name" content="Yüksel" />
@@ -30,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Yusuf Yüksel — Software Engineer" />
   <meta name="twitter:description" content="Backend architecture, applied cryptography, and AI systems." />
-  <meta name="twitter:image" content="https://yusufyukseldev.github.io/assets/review-analyzer-overview.jpg" />
+  <meta name="twitter:image" content="https://yusufyukseldev.github.io/assets/reviewmove-dashboard.jpg" />
 
   <!-- Favicon (inline SVG, no extra file needed) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ededed'%3Eyy%3C/text%3E%3C/svg%3E" />
@@ -140,72 +140,88 @@
       <article class="case">
         <div class="case__header">
           <div>
-            <p class="meta mono">Independent SaaS product · Jul 2026 – Present</p>
-            <h3 class="case__title">Google Review Analyzer — AI-Powered Review Intelligence Platform</h3>
+            <p class="meta mono">Founder &amp; sole developer · Independent SaaS · Jul 2026 – Present</p>
+            <h3 class="case__title">ReviewMove — Morning Review Briefings for Independent Businesses</h3>
           </div>
+          <a class="link-arrow mono" href="https://reviewmove.com" target="_blank" rel="noopener">
+            reviewmove.com
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
         </div>
 
         <dl class="case__facts">
           <div>
             <dt class="mono">Context</dt>
-            <dd>Started as a Gemini API prototype during my internship at İstanbul Jet, where it now tracks a fuel-station network (6 stations, 1,000+ AI-tagged reviews). Being developed into a SaaS for independent hotels.</dd>
+            <dd>Designed and built end to end on my own: product, backend, AI pipeline, dashboard and landing page. It grew out of a Gemini prototype I built during my internship at İstanbul Jet.</dd>
           </div>
           <div>
             <dt class="mono">Problem</dt>
-            <dd>Multi-branch businesses receive a steady stream of Google reviews but lack the time and tooling to spot recurring complaints and respond to them.</dd>
+            <dd>Hotels, restaurants and cafés collect reviews on Google, Booking and TripAdvisor in many languages, but owners have no time to see which department is costing them points.</dd>
           </div>
         </dl>
 
         <div class="case__body">
           <div class="case__arch">
-            <h4 class="mono label">Architecture highlights</h4>
+            <h4 class="mono label">What it does</h4>
             <ul class="bullets">
-              <li><strong>Map-reduce LLM pipeline</strong> on Gemini 2.5 Flash-Lite that tags every review and summarizes large volumes into strengths, weaknesses, and complaint categories.</li>
-              <li><strong>Daily review sync</strong> from Google Maps via Apify (plus manual XLSX import), scheduled with Hangfire.</li>
-              <li><strong>Per-branch dashboards</strong> in React/TypeScript: sentiment breakdown, monthly trends, word cloud, response performance, and a reply queue for unanswered negative reviews.</li>
-              <li><strong>Network view</strong> with a branch map, competitor comparison, and emailed reports; live updates over SignalR.</li>
-              <li><strong>Privacy by design:</strong> ASP.NET Core + SQL Server on a Türkiye-based VPS for KVKK compliance, storing only hashed reviewer identifiers.</li>
+              <li><strong>Nightly pipeline</strong> collects reviews from three platforms; an LLM tags each one by category and sentiment, and a “morning edition” dashboard leads with the issue costing the most points plus three moves for the week.</li>
+              <li><strong>AI tags, formulas count:</strong> scores and trends are computed deterministically, so every number is reproducible and opens up to the exact reviews behind it.</li>
+              <li><strong>Department report card</strong> with year-over-year trends, category-level competitor and branch comparison, and a move log that measures each fix’s 8-week impact.</li>
+              <li><strong>Reply drafts in the guest’s language</strong> (17 languages) with tone controls and platform-rule checks, plus next-morning negative review alerts and a weekly one-page PDF owner report.</li>
+              <li><strong>Built with</strong> ASP.NET Core, React/TypeScript, SQL Server, Hangfire and SignalR on a Türkiye-hosted VPS for KVKK compliance, storing only hashed reviewer identifiers.</li>
             </ul>
           </div>
 
           <!-- Image showcase: tabs + lightbox -->
           <div class="showcase">
-            <div class="tabs" role="tablist" aria-label="Google Review Analyzer screenshots">
+            <div class="tabs" role="tablist" aria-label="ReviewMove screenshots">
               <button class="tab mono" role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="true">Dashboard</button>
-              <button class="tab mono" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="false" tabindex="-1">Branches</button>
+              <button class="tab mono" role="tab" id="tab-replies" aria-controls="panel-replies" aria-selected="false" tabindex="-1">Reply queue</button>
               <button class="tab mono" role="tab" id="tab-landing" aria-controls="panel-landing" aria-selected="false" tabindex="-1">Landing</button>
             </div>
 
             <div class="tabpanel" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
-              <button class="shot" type="button" aria-label="Enlarge branch dashboard screenshot">
-                <img src="assets/review-analyzer-dashboard.jpg" alt="Branch dashboard with review totals, sentiment counts, monthly rating trend, word cloud and complaint categories" loading="lazy" decoding="async" />
-                <span class="shot__fallback mono">assets/review-analyzer-dashboard.jpg</span>
+              <button class="shot" type="button" aria-label="Enlarge dashboard screenshot">
+                <img src="assets/reviewmove-dashboard.jpg" alt="ReviewMove dashboard: today's headline, guest quotes, the week's moves and platform scores for a sample hotel" loading="lazy" decoding="async" />
+                <span class="shot__fallback mono">assets/reviewmove-dashboard.jpg</span>
               </button>
             </div>
-            <div class="tabpanel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" hidden>
-              <button class="shot" type="button" aria-label="Enlarge branches overview screenshot">
-                <img src="assets/review-analyzer-overview.jpg" alt="Branches overview with network-wide rating, unanswered negative reviews, a map of branches and per-branch sync cards" loading="lazy" decoding="async" />
-                <span class="shot__fallback mono">assets/review-analyzer-overview.jpg</span>
+            <div class="tabpanel" role="tabpanel" id="panel-replies" aria-labelledby="tab-replies" hidden>
+              <button class="shot" type="button" aria-label="Enlarge reply queue screenshot">
+                <img src="assets/reviewmove-reply-queue.jpg" alt="ReviewMove reply queue: tagged negative reviews, their effect on the report card and a draft reply in the guest's language" loading="lazy" decoding="async" />
+                <span class="shot__fallback mono">assets/reviewmove-reply-queue.jpg</span>
               </button>
             </div>
             <div class="tabpanel" role="tabpanel" id="panel-landing" aria-labelledby="tab-landing" hidden>
               <button class="shot" type="button" aria-label="Enlarge landing page screenshot">
-                <img src="assets/review-analyzer-landing.jpg" alt="Sign-in page showing 6 stations on a map and 1,024 AI-analyzed reviews" loading="lazy" decoding="async" />
-                <span class="shot__fallback mono">assets/review-analyzer-landing.jpg</span>
+                <img src="assets/reviewmove-landing.jpg" alt="ReviewMove landing page in a newspaper style: 'Breakfast cost you 0.4 points this month.'" loading="lazy" decoding="async" />
+                <span class="shot__fallback mono">assets/reviewmove-landing.jpg</span>
               </button>
             </div>
-            <p class="showcase__hint mono">Click to zoom</p>
+            <p class="showcase__hint mono">Click to zoom · sample data</p>
           </div>
         </div>
 
         <ul class="tags" aria-label="Technologies">
-          <li>ASP.NET Core</li><li>React</li><li>TypeScript</li><li>SQL Server</li><li>Hangfire</li><li>SignalR</li><li>Gemini API</li><li>Apify</li>
+          <li>ASP.NET Core</li><li>React</li><li>TypeScript</li><li>SQL Server</li><li>Hangfire</li><li>SignalR</li><li>Gemini API</li><li>LLM</li>
         </ul>
       </article>
 
       <!-- ============ OTHER PROJECTS ============ -->
       <h3 class="subhead">Other Projects</h3>
       <div class="grid-2">
+        <article class="card">
+          <div class="card__shots">
+            <button class="shot" type="button" aria-label="Enlarge branch dashboard"><img src="assets/review-analyzer-dashboard.jpg" alt="Branch dashboard with review totals, sentiment counts, monthly trend, word cloud and complaint categories" loading="lazy" decoding="async" /><span class="shot__fallback mono">review-analyzer-dashboard.jpg</span></button>
+            <button class="shot" type="button" aria-label="Enlarge branches overview"><img src="assets/review-analyzer-overview.jpg" alt="Branches overview with network rating, a map of stations and per-branch sync cards" loading="lazy" decoding="async" /><span class="shot__fallback mono">review-analyzer-overview.jpg</span></button>
+            <button class="shot" type="button" aria-label="Enlarge sign-in page"><img src="assets/review-analyzer-landing.jpg" alt="Sign-in page showing 6 stations and 1,024 AI-analyzed reviews" loading="lazy" decoding="async" /><span class="shot__fallback mono">review-analyzer-landing.jpg</span></button>
+          </div>
+          <p class="meta mono">Internship project · İstanbul Jet</p>
+          <h4 class="card__title">Google Review Analyzer</h4>
+          <p>Internal review analytics for a 6-station fuel network: daily Google review sync, Gemini-based tagging of 1,000+ reviews, branch map, complaint categories and reply tracking. The prototype that became ReviewMove.</p>
+          <ul class="tags" aria-label="Technologies"><li>ASP.NET Core</li><li>Gemini API</li><li>Apify</li><li>Hangfire</li></ul>
+        </article>
+
         <article class="card">
           <div class="card__shots">
             <button class="shot" type="button" aria-label="Enlarge Sitogram dashboard"><img src="assets/sitogram-dashboard.jpg" alt="Sitogram monitoring dashboard with uptime and site health charts" loading="lazy" decoding="async" /><span class="shot__fallback mono">sitogram-dashboard.jpg</span></button>
@@ -293,7 +309,7 @@
             <ul class="bullets">
               <li>Built <strong>Sitogram</strong>, a multi-tenant site monitoring app in ASP.NET Core MVC, evolved from a UiPath flow.</li>
               <li>Automated broken-image detection on the company website via UiPath and JavaScript DOM injection.</li>
-              <li>Prototyped a Google Maps review analysis system with the Gemini API, later grown into <strong>Google Review Analyzer</strong>.</li>
+              <li>Prototyped a Google Maps review analysis system with the Gemini API, later grown into <strong>ReviewMove</strong>.</li>
             </ul>
           </div>
         </li>
